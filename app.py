@@ -1075,4 +1075,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    init_db()
+    port = int(os.environ.get("PORT", 8000))
+    server = ThreadingHTTPServer(("0.0.0.0", port), YourHandlerClassName)
+    print(f"Server running at http://0.0.0.0:{port}")
+    server.serve_forever()
