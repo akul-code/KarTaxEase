@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KarTaxEase — Karnataka Property Tax App Prototype</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- =========================================================
+       LOGIN SCREEN (Phone Number + OTP + Bilingual Toggle)
+       ========================================================= -->
+  <div id="loginView" class="login-shell">
+    <div class="login-topbar">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="brand-row">
+        <div class="brand-logo">₹</div>
+        <div>
+          <div class="brand-title">
+            <span data-i18n="appName">KarTaxEase</span>
+            <span class="pill-badge" data-i18n="prototypeBadge">Prototype</span>
+          </div>
+          <div class="brand-sub" data-i18n="appTagline">Smart Karnataka Property Tax Companion</div>
+        </div>
+      </div>
+
+      <div class="info-strip" data-i18n="noPidNote">
+        No long PIDs needed — login with your registered mobile number &amp; OTP.
+      </div>
+
+      <!-- Step 1: Mobile number -->
+      <div id="otpStep1">
+        <div class="field">
+          <label for="loginPhone" data-i18n="phoneLabel">Registered Mobile Number</label>
+          <input id="loginPhone" class="input" type="tel" maxlength="10" placeholder="9876543210" />
+        </div>
+        <div class="field">
+          <label for="loginName" data-i18n="nameOptionalLabel">Your Name (for new number)</label>
+          <input id="loginName" class="input" type="text" placeholder="Optional for new registration" />
+        </div>
+        <button id="sendOtpBtn" class="btn btn-primary btn-full" data-i18n="sendOtp">Send OTP</button>
+      </div>
+
+      <!-- Step 2: Verify OTP -->
+      <div id="otpStep2" class="hidden">
+        <div id="demoOtpBanner" class="demo-otp-box">
+          <span data-i18n="demoOtpPrefix">Demo SMS OTP (prototype):</span>
+          <span id="demoOtpValue" class="demo-otp-code">000000</span>
+        </div>
+
+        <div class="field">
+          <label for="loginOtp" data-i18n="otpLabel">Enter 6-Digit OTP</label>
+          <input id="loginOtp" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" />
+        </div>
+
+        <button id="verifyOtpBtn" class="btn btn-primary btn-full" data-i18n="verifyAndLogin">Verify &amp; Login</button>
+
+        <div style="display:flex; justify-content:space-between; margin-top:10px;">
+          <button id="changePhoneBtn" class="btn btn-ghost btn-sm" data-i18n="changePhone">Change Number</button>
+          <button id="resendOtpBtn" class="btn btn-ghost btn-sm" data-i18n="resendOtp">Resend OTP</button>
+        </div>
+      </div>
+
+      <div class="demo-accounts">
+        <p data-i18n="quickDemoTitle">Try a demo account:</p>
+        <div class="chip-row">
+          <button class="chip-btn" id="demoRajeshBtn" data-i18n="demoRajesh">Rajesh (EN • Indiranagar)</button>
+          <button class="chip-btn" id="demoKavithaBtn" data-i18n="demoKavitha">Kavitha (KN • Jayanagar)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTHENTICATED APP SHELL
+       ========================================================= -->
+  <div id="appView" class="hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-logo">₹</div>
+        <div>
+          <div class="header-title" data-i18n="appName">KarTaxEase</div>
+          <div id="headerUserInfo" class="header-user">9876543210</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-tab="home">🏠 <span data-i18n="navHome">Home</span></button>
+        <button class="nav-tab" data-tab="guide">📘 <span data-i18n="navGuide">Guide</span></button>
+        <button class="nav-tab" data-tab="geo">📍 <span data-i18n="navGeo">Geo-Tag</span></button>
+        <button class="nav-tab" data-tab="calc">🧮 <span data-i18n="navCalc">Calculate</span></button>
+        <button class="nav-tab" data-tab="ai">🤖 <span data-i18n="navAi">AI Agent</span> <span id="aiBadgeTop" class="badge-dot hidden">0</span></button>
+        <button class="nav-tab" data-tab="remind">🔔 <span data-i18n="navRemind">Reminders</span> <span id="remindBadgeTop" class="badge-dot hidden">0</span></button>
+        <button class="nav-tab" data-tab="portals">🏛️ <span data-i18n="navPortals">Portals</span></button>
+      </nav>
+
+      <div class="header-right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" data-i18n="logout">Logout</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- TAB 1: HOME DASHBOARD -->
+      <section id="tab-home" class="tab-panel"></section>
+
+      <!-- TAB 2: TUTORIAL / GUIDE -->
+      <section id="tab-guide" class="tab-panel hidden"></section>
+
+      <!-- TAB 3: GEO-TAGGED PROPERTY -->
+      <section id="tab-geo" class="tab-panel hidden"></section>
+
+      <!-- TAB 4: TAX CALCULATOR -->
+      <section id="tab-calc" class="tab-panel hidden"></section>
+
+      <!-- TAB 5: AI AGENT -->
+      <section id="tab-ai" class="tab-panel hidden"></section>
+
+      <!-- TAB 6: EARLY REMINDERS -->
+      <section id="tab-remind" class="tab-panel hidden"></section>
+
+      <!-- TAB 7: OFFICIAL PORTALS -->
+      <section id="tab-portals" class="tab-panel hidden"></section>
+    </main>
+
+    <!-- Mobile bottom navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bottom-tab active" data-tab="home"><span class="ico">🏠</span><span data-i18n="navHome">Home</span></button>
+      <button class="bottom-tab" data-tab="guide"><span class="ico">📘</span><span data-i18n="navGuide">Guide</span></button>
+      <button class="bottom-tab" data-tab="geo"><span class="ico">📍</span><span data-i18n="navGeo">Geo-Tag</span></button>
+      <button class="bottom-tab" data-tab="calc"><span class="ico">🧮</span><span data-i18n="navCalc">Calculate</span></button>
+      <button class="bottom-tab" data-tab="ai"><span class="ico">🤖</span><span data-i18n="navAi">AI</span><span id="aiBadgeBot" class="badge-dot hidden">0</span></button>
+      <button class="bottom-tab" data-tab="remind"><span class="ico">🔔</span><span data-i18n="navRemind">Alerts</span><span id="remindBadgeBot" class="badge-dot hidden">0</span></button>
+      <button class="bottom-tab" data-tab="portals"><span class="ico">🏛️</span><span data-i18n="navPortals">Portals</span></button>
+    </nav>
+  </div>
+
+  <script src="/translations.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

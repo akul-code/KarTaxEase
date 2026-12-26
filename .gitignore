@@ -1,0 +1,5 @@
+# Secrets & local database — do not commit!
+.env
+tax_ease.db
+__pycache__/
+*.pyc
