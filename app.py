@@ -1077,6 +1077,6 @@ def main():
 if __name__ == "__main__":
     init_db()
     port = int(os.environ.get("PORT", 8000))
-    server = ThreadingHTTPServer(("0.0.0.0", port), YourHandlerClassName)
+    server = ThreadingHTTPServer(("0.0.0.0", port), KarTaxHandler)
     print(f"Server running at http://0.0.0.0:{port}")
     server.serve_forever()
