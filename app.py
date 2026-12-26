@@ -39,7 +39,7 @@ from tax_calculator import (
 )
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-STATIC_DIR = os.path.join(BASE_DIR, "static")
+STATIC_DIR = BASE_DIR
 
 OFFICIAL_PORTALS = [
     {
